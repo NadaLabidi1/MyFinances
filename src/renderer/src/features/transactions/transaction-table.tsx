@@ -39,6 +39,7 @@ export function useTransactionActions() {
 export function TransactionTable({
   items,
   compact,
+  narrow,
   selected,
   onSelectedChange,
   sort,
@@ -46,6 +47,8 @@ export function TransactionTable({
 }: {
   items: Transaction[]
   compact?: boolean
+  /** For side panels: no category column (it moves under the description) and short dates. */
+  narrow?: boolean
   selected?: Set<number>
   onSelectedChange?: (s: Set<number>) => void
   sort?: { key: SortKey; direction: 'asc' | 'desc' }
@@ -59,7 +62,7 @@ export function TransactionTable({
   const someSelected = selectable && items.some((t) => selected!.has(t.id))
 
   const header = (key: SortKey, label: string, className?: string) => (
-    <th className={cn('h-8 px-3 text-left text-xs font-medium text-fg-3', className)}>
+    <th className={cn('h-8 overflow-hidden px-3 text-left text-xs font-medium whitespace-nowrap text-ellipsis text-fg-3', className)}>
       {onSort ? (
         <button type="button" onClick={() => onSort(key)} className={cn('inline-flex items-center gap-1 hover:text-fg', sort?.key === key && 'text-fg')}>
           {label}
@@ -71,16 +74,35 @@ export function TransactionTable({
     </th>
   )
 
+  /** Category cell, or "From → To" for transfers. In narrow mode it is shown under the description. */
+  const category = (t: Transaction) =>
+    t.type === 'transfer' ? (
+      <span className={cn('flex min-w-0 items-center gap-2 text-fg-2', narrow ? 'text-xs' : 'text-sm')}>
+        <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-muted text-fg-3">
+          <ArrowLeftRight className="size-3" />
+        </span>
+        <span className="truncate">{compact || narrow ? `${t.accountName} → ${t.toAccountName}` : `To ${t.toAccountName}`}</span>
+      </span>
+    ) : (
+      <span className={cn('flex min-w-0 items-center gap-2 text-fg-2', narrow ? 'text-xs' : 'text-sm')}>
+        <CategoryIcon icon={t.categoryIcon} color={t.categoryColor} size="sm" />
+        <span className="truncate">
+          {t.parentCategoryName && <span className="text-fg-3">{t.parentCategoryName} › </span>}
+          {t.categoryName}
+        </span>
+      </span>
+    )
+
   return (
     <>
       <table className="w-full table-fixed border-collapse">
         <colgroup>
           {selectable && <col className="w-10" />}
-          <col className="w-[108px]" />
+          <col className={narrow ? 'w-[76px]' : 'w-[108px]'} />
           <col />
-          <col className={compact ? 'w-[26%]' : 'w-[22%]'} />
-          {!compact && <col className="w-[16%]" />}
-          <col className="w-[150px]" />
+          {!narrow && <col className={compact ? 'w-[26%]' : 'w-[22%]'} />}
+          {!compact && !narrow && <col className="w-[16%]" />}
+          <col className={narrow ? 'w-[132px]' : 'w-[150px]'} />
         </colgroup>
         <thead className="sticky top-0 z-[1] bg-surface">
           <tr className="border-y border-border">
@@ -95,8 +117,8 @@ export function TransactionTable({
             )}
             {header('date', 'Date', selectable ? 'pl-2' : 'pl-4')}
             {header('description', 'Description')}
-            {header('category', 'Category')}
-            {!compact && header('account', 'Account')}
+            {!narrow && header('category', 'Category')}
+            {!compact && !narrow && header('account', 'Account')}
             {header('amount', 'Amount', 'pr-4 text-right [&>button]:flex-row-reverse')}
           </tr>
         </thead>
@@ -117,7 +139,7 @@ export function TransactionTable({
                 <tr
                   onClick={() => setDetail(t)}
                   onDoubleClick={() => actions.edit(t)}
-                  className={cn('group h-10 border-b border-border text-base transition-colors last:border-b-0 hover:bg-subtle', isSelected && 'bg-accent-soft hover:bg-accent-soft')}
+                  className={cn('group border-b border-border text-base transition-colors last:border-b-0 hover:bg-subtle', narrow ? 'h-12' : 'h-10', isSelected && 'bg-accent-soft hover:bg-accent-soft')}
                 >
                   {selectable && (
                     <td className="pl-4">
@@ -133,8 +155,8 @@ export function TransactionTable({
                       />
                     </td>
                   )}
-                  <td className={cn('truncate pr-3 text-sm text-fg-3 tnum', selectable ? 'pl-2' : 'pl-4')}>{f.date(t.date)}</td>
-                  <td className="px-3">
+                  <td className={cn('truncate pr-3 text-sm text-fg-3 tnum', selectable ? 'pl-2' : 'pl-4')}>{narrow ? f.shortDate(t.date) : f.date(t.date)}</td>
+                  <td className={cn('px-3', narrow && 'py-1.5')}>
                     <div className="flex min-w-0 items-center gap-1.5">
                       <span className="truncate text-fg">{t.description}</span>
                       {t.recurringId && (
@@ -154,26 +176,10 @@ export function TransactionTable({
                           </span>
                         ))}
                     </div>
+                    {narrow && <div className="mt-0.5 min-w-0">{category(t)}</div>}
                   </td>
-                  <td className="px-3">
-                    {t.type === 'transfer' ? (
-                      <span className="flex min-w-0 items-center gap-2 text-sm text-fg-2">
-                        <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-muted text-fg-3">
-                          <ArrowLeftRight className="size-3" />
-                        </span>
-                        <span className="truncate">{compact ? `${t.accountName} → ${t.toAccountName}` : `To ${t.toAccountName}`}</span>
-                      </span>
-                    ) : (
-                      <span className="flex min-w-0 items-center gap-2 text-sm text-fg-2">
-                        <CategoryIcon icon={t.categoryIcon} color={t.categoryColor} size="sm" />
-                        <span className="truncate">
-                          {t.parentCategoryName && <span className="text-fg-3">{t.parentCategoryName} › </span>}
-                          {t.categoryName}
-                        </span>
-                      </span>
-                    )}
-                  </td>
-                  {!compact && <td className="truncate px-3 text-sm text-fg-2">{t.accountName}</td>}
+                  {!narrow && <td className="px-3">{category(t)}</td>}
+                  {!compact && !narrow && <td className="truncate px-3 text-sm text-fg-2">{t.accountName}</td>}
                   <td className="pr-4 text-right">
                     {t.type === 'transfer' ? (
                       <Money value={t.amount} currency={t.currency} tone="muted" className="text-base" />

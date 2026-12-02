@@ -257,7 +257,7 @@ function AccountDetail({ account, onEdit }: { account: Account; onEdit: () => vo
           </Button>
         </div>
       </div>
-      {recent && recent.items.length > 0 ? <TransactionTable items={recent.items} compact /> : <p className="px-4 pb-5 text-sm text-fg-3">No transactions yet.</p>}
+      {recent && recent.items.length > 0 ? <TransactionTable items={recent.items} compact narrow /> : <p className="px-4 pb-5 text-sm text-fg-3">No transactions yet.</p>}
     </Panel>
   )
 }
