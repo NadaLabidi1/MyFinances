@@ -1,0 +1,275 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * MyFinance design tokens.
+ * Warm neutral "paper and ink" greys, one user-selectable accent, semantic colours used sparingly:
+ * green marks money coming in, red marks problems (overspending, errors). Expenses stay in the
+ * text colour: a finance app where everything is red teaches you to ignore red.
+ */
+:root {
+  --accent-base: #1f6b4f;
+
+  --bg: #f5f7f5;
+  --surface: #ffffff;
+  --sidebar: #0f3b2c;
+  --sidebar-fg: #e6efe9;
+  --sidebar-fg-2: #a9c2b5;
+  --sidebar-fg-3: #6f8f80;
+  --sidebar-active: #1a4d3b;
+  --sidebar-hover: #164536;
+  --sidebar-dot: #4fd1a1;
+  --subtle: #f3f5f3;
+  --muted: #ebefec;
+  --border: #e3e8e4;
+  --border-strong: #d3dad5;
+  --fg: #14201a;
+  --fg-2: #3d4a43;
+  --fg-3: #6b776f;
+  --fg-4: #9aa59e;
+  --positive: #1f7a4f;
+  --negative: #c2410c;
+  --warning: #a16207;
+  --info: #2f6fb0;
+
+  --chip-green: #dcf3e6;
+  --chip-green-fg: #1f7a4f;
+  --chip-orange: #fde7dc;
+  --chip-orange-fg: #c2410c;
+  --chip-blue: #dfeafb;
+  --chip-blue-fg: #2f6fb0;
+  --chip-amber: #fbf0d4;
+  --chip-amber-fg: #a16207;
+  --highlight: #d9f2e4;
+  --highlight-border: #a9dcc0;
+
+  --accent: var(--accent-base);
+  --accent-hover: color-mix(in oklab, var(--accent-base) 86%, black);
+  --accent-fg: #ffffff;
+  --accent-soft: color-mix(in oklab, var(--accent-base) 10%, var(--surface));
+  --accent-text: color-mix(in oklab, var(--accent-base) 88%, black);
+  --ring: color-mix(in oklab, var(--accent-base) 45%, transparent);
+
+  --shadow-card: 0 1px 2px rgb(20 32 26 / 0.04);
+  --shadow-pop: 0 1px 2px rgb(20 32 26 / 0.06), 0 8px 24px -6px rgb(20 32 26 / 0.14);
+  --shadow-dialog: 0 2px 6px rgb(20 32 26 / 0.06), 0 24px 56px -12px rgb(20 32 26 / 0.24);
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e1311;
+  --surface: #151b18;
+  --sidebar: #0b2a20;
+  --sidebar-fg: #e2ece6;
+  --sidebar-fg-2: #9fb8ab;
+  --sidebar-fg-3: #648576;
+  --sidebar-active: #153d30;
+  --sidebar-hover: #12372b;
+  --subtle: #19201d;
+  --muted: #202824;
+  --border: #242d29;
+  --border-strong: #33403a;
+  --fg: #e8eeea;
+  --fg-2: #bfcac4;
+  --fg-3: #87938c;
+  --fg-4: #5c6862;
+  --positive: #5cc392;
+  --negative: #f08a62;
+  --warning: #dcae52;
+  --info: #7fb0e6;
+
+  --chip-green: #173a2b;
+  --chip-green-fg: #6fd3a2;
+  --chip-orange: #3d2519;
+  --chip-orange-fg: #f2a07c;
+  --chip-blue: #1a2d42;
+  --chip-blue-fg: #8dbbef;
+  --chip-amber: #3a2f15;
+  --chip-amber-fg: #e2bb63;
+  --highlight: #143428;
+  --highlight-border: #22503e;
+
+  --accent: color-mix(in oklab, var(--accent-base) 70%, white);
+  --accent-hover: color-mix(in oklab, var(--accent-base) 60%, white);
+  --accent-fg: #0b1410;
+  --accent-soft: color-mix(in oklab, var(--accent-base) 22%, var(--surface));
+  --accent-text: color-mix(in oklab, var(--accent-base) 50%, white);
+  --ring: color-mix(in oklab, var(--accent-base) 60%, transparent);
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -6px rgb(0 0 0 / 0.6);
+  --shadow-dialog: 0 2px 6px rgb(0 0 0 / 0.4), 0 28px 64px -12px rgb(0 0 0 / 0.7);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --color-sidebar-fg-2: var(--sidebar-fg-2);
+  --color-sidebar-fg-3: var(--sidebar-fg-3);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-dot: var(--sidebar-dot);
+  --color-chip-green: var(--chip-green);
+  --color-chip-green-fg: var(--chip-green-fg);
+  --color-chip-orange: var(--chip-orange);
+  --color-chip-orange-fg: var(--chip-orange-fg);
+  --color-chip-blue: var(--chip-blue);
+  --color-chip-blue-fg: var(--chip-blue-fg);
+  --color-chip-amber: var(--chip-amber);
+  --color-chip-amber-fg: var(--chip-amber-fg);
+  --color-highlight: var(--highlight);
+  --color-highlight-border: var(--highlight-border);
+  --color-subtle: var(--subtle);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-ring: var(--ring);
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  --text-2xs: 10.5px;
+  --text-2xs--line-height: 14px;
+  --text-xs: 11.5px;
+  --text-xs--line-height: 16px;
+  --text-sm: 12.5px;
+  --text-sm--line-height: 18px;
+  --text-base: 13px;
+  --text-base--line-height: 20px;
+  --text-md: 14px;
+  --text-md--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 22px;
+  --text-xl: 20px;
+  --text-xl--line-height: 26px;
+  --text-2xl: 26px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 28px;
+  --text-3xl--line-height: 34px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+  --shadow-dialog: var(--shadow-dialog);
+
+  --animate-in: fade-in 120ms ease-out;
+  --animate-pop: pop-in 140ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-sheet: sheet-in 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-2px) scale(0.98); }
+}
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateX(12px); }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 20px;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    user-select: none;
+    cursor: default;
+  }
+  input,
+  textarea,
+  [contenteditable],
+  .selectable {
+    user-select: text;
+    cursor: auto;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent-base) 25%, transparent);
+  }
+  *:focus {
+    outline: none;
+  }
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+  button {
+    cursor: default;
+  }
+  /* Scrollbars that do not shout. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--fg-4);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: default;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator:hover {
+    opacity: 0.9;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum', 'cv11', 'ss01';
+  }
+  .drag {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+  .hairline {
+    border-color: var(--border);
+  }
+}

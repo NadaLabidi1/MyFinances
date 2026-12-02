@@ -1,0 +1,28 @@
+appId: tn.myfinance.desktop
+productName: MyFinance
+copyright: Copyright © 2026 MyFinance
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  - '!**/*.map'
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: MyFinance-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: MyFinance
+  uninstallDisplayName: MyFinance
+  # The database lives in %APPDATA%\MyFinance and is never removed by the uninstaller.
+  deleteAppDataOnUninstall: false
+npmRebuild: false
